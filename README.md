@@ -2,7 +2,9 @@
 
 在主控电脑上用 Codex 处理另一台 Windows 电脑里共享的项目和应用。两端运行同一个 Rust EXE，只有主控电脑需要 Codex。
 
-**Windows 10 / 11 x64 · 便携单文件 · v2.0.0-alpha.13 预发布版** · [MIT 许可证](LICENSE)
+Remote collaboration for Windows over a LAN. Codex on one computer can work with the project folder and application windows that a person shares on the other.
+
+**Windows 10 / 11 x64 · 便携单文件 · v2.0.0-alpha.13 预发布版** · [MIT 许可证](LICENSE) · [Code signing policy](CODE_SIGNING.md) · [隐私与移除](PRIVACY.md)
 
 [下载 EXE](https://github.com/AidenGlow/lan-mcp/releases/download/v2.0.0-alpha.13/lan-mcp.exe) · [下载含离线试用页的 ZIP](https://github.com/AidenGlow/lan-mcp/releases/download/v2.0.0-alpha.13/lan-mcp-windows-x64.zip) · [SHA-256 校验](https://github.com/AidenGlow/lan-mcp/releases/download/v2.0.0-alpha.13/SHA256SUMS.txt) · [发布说明](https://github.com/AidenGlow/lan-mcp/releases/tag/v2.0.0-alpha.13) · [完整文档](rust/README.md)
 
