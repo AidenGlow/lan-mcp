@@ -2,7 +2,7 @@
 
 在主控电脑上用 Codex 处理另一台 Windows 电脑里共享的项目和应用。两端运行同一个 Rust EXE，只有主控电脑需要 Codex。
 
-**Windows 10 / 11 x64 · 便携单文件 · v2.0.0-alpha.13 预发布版**
+**Windows 10 / 11 x64 · 便携单文件 · v2.0.0-alpha.13 预发布版** · [MIT 许可证](LICENSE)
 
 [下载 EXE](https://github.com/AidenGlow/lan-mcp/releases/download/v2.0.0-alpha.13/lan-mcp.exe) · [下载含离线试用页的 ZIP](https://github.com/AidenGlow/lan-mcp/releases/download/v2.0.0-alpha.13/lan-mcp-windows-x64.zip) · [SHA-256 校验](https://github.com/AidenGlow/lan-mcp/releases/download/v2.0.0-alpha.13/SHA256SUMS.txt) · [发布说明](https://github.com/AidenGlow/lan-mcp/releases/tag/v2.0.0-alpha.13) · [完整文档](rust/README.md)
 
@@ -49,8 +49,10 @@ Set-Location -LiteralPath ".\rust"
 
 首次构建会下载固定版本的 Rust 工具链和 Cargo 依赖。缓存保存在仓库的 `build/rust`，成品在 `dist`。详见[构建和验收](rust/README.md#构建和验收)及[本版测试范围](rust/docs/alpha13.md)。
 
-## 使用范围与致谢
+## 使用范围、许可与致谢
 
 仅在可信局域网中用于双方同意的协作。请确认选中的文件夹和窗口，留意截图可能包含的内容。无需向公网转发端口。
+
+本项目采用 [MIT 许可证](LICENSE)，版权归 AidenGlow 及相应权利人所有。可使用、修改、分发和商用。分发本软件或其中实质部分时，请保留版权与许可声明。
 
 本项目参考了 [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) 的桌面工具设计。当前版本为独立的 Rust 实现。[Windows-MCP 许可](Windows-MCP-LICENSE.md)与[第三方声明](rust/THIRD-PARTY-NOTICES.txt)适用于相应的上游材料和依赖。
