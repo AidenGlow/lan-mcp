@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>窗口协作试用页 · 远控 MCP</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;color:#0b362e;background:#c5d7cf}
+body{margin:0;background:radial-gradient(ellipse at 12% 8%,#eff9ed,transparent 48%),radial-gradient(ellipse at 95% 94%,#507d72,transparent 55%),#c1d8cf;background-attachment:fixed}
+main{max-width:900px;margin:auto;padding:0 4vw}
+section{display:grid;align-content:center;gap:18px;min-height:100vh;min-height:100svh;padding:26px 0}
+.brand{display:flex;align-items:center;gap:12px;width:fit-content;margin:auto;font-size:14px;font-weight:650;background:#f9fffbba;border:1px solid #fff9;padding:10px 20px;border-radius:26px}
+.brand i{width:12px;height:12px;border-radius:4px;background:#0b503d;box-shadow:inset 0 0 0 3px #65a693}
+article{padding:clamp(24px,4vw,48px);border-radius:34px;background:#f6fbf8d9;box-shadow:0 20px 54px #153f3521;border:1px solid #fff9}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1,h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em}
+p{font-size:15px;color:#39594f;line-height:1.72;margin-top:9px}
+.label{font-size:13px;font-weight:650;letter-spacing:.04em;color:#31574b}
+.workspace{display:grid;gap:18px;grid-template-columns:minmax(214px,.82fr) 1.18fr;margin-top:24px}
+.options{display:flex;flex-direction:column;justify-content:center;gap:14px}
+button,label,a{min-height:48px;display:flex;align-items:center;justify-content:center;font:inherit;font-size:16px;border-radius:16px;padding:9px 20px;cursor:pointer;font-weight:650}
+button{border:0;background:#073d31;color:white}
+button:hover{background:#145244}
+label{justify-content:space-between;background:#fff;color:inherit}
+input{margin:0;width:19px;height:19px;accent-color:#094e3a}
+:focus-visible{outline:3px solid #ba5c15;outline-offset:4px}
+figure{display:grid;gap:14px;margin:0;border-radius:20px;background:white;padding:18px 22px}
+figcaption{font-size:14px;font-weight:650;color:#2a5f50}
+.chart{display:flex;height:82px;align-items:end;gap:clamp(2px,.65vw,6px)}
+.chart i{flex:1;height:var(--h);background:#b8d9ce;border-radius:4px 4px 0 0}
+.marks i:nth-child(4n+2){background:#12614c}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.fields label{display:grid;gap:6px;grid-template-columns:1fr auto;min-width:0;font-size:14px;padding:14px 20px}
+.fields input{grid-column:1/-1;width:100%;height:32px;min-width:0;cursor:pointer}
+.fields input[type=search],.fields input[type=text]{font:inherit;font-weight:400;color:inherit;border:1px solid #b4cec5;border-radius:9px;padding:4px 10px;cursor:text}
+.fields output{color:#28725c;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-height:650px) and (min-width:601px){section{padding:12px 0;gap:12px}article{padding:22px}.workspace,.fields,aside{margin-top:12px}}
+@media(max-width:600px){.fields{grid-template-columns:1fr}}
+aside{display:flex;align-items:flex-start;gap:12px;color:#38574e;margin-top:22px;font-size:14px;line-height:1.65}
+aside b{font-weight:700;color:#0b4939}
+aside .arrow{font-size:20px;line-height:1.1}
+a{border:1px solid #155341;color:#155341;max-width:200px;text-decoration:none;margin-top:25px}
+a:hover{background:#d9f6e9}
+@media(max-width:600px){.workspace{grid-template-columns:1fr}.chart{height:50px}section{padding:16px 0}.header{gap:6px}figure{padding:14px 18px}}
+</style>
+</head>
+<body>
+<main>
+<section id="start" aria-labelledby="title">
+<div class="brand"><i aria-hidden="true"></i>远控 MCP　·　离线试用</div>
+<article>
+<div class="header"><h1 id="title">窗口协作试用页</h1><span class="label">01 / 02</span></div>
+<p>在被控端共享这个窗口，再让主控端的 Codex 点击「刷新预览」。</p>
+<div class="workspace">
+<div class="options">
+<button id="refresh" type="button">刷新预览</button>
+<label for="marks">显示标记<input id="marks" type="checkbox"></label>
+</div>
+<figure>
+<figcaption id="caption" aria-live="polite">示例数据 · 原始预览</figcaption>
+<div class="chart" aria-hidden="true"></div>
+</figure>
+</div>
+<div class="fields">
+<label for="scale">预览比例<output id="percent" for="scale">40%</output>
+<input type="range" id="scale" aria-label="预览比例" min="0" max="100" step="1" value="40"></label>
+<label for="find">搜索示例<output id="matches" for="find">共 3 项</output>
+<input type="search" role="searchbox" id="find" aria-label="搜索示例" autocomplete="off" maxlength="24" placeholder="试试「样例A」"></label>
+<label for="note">备注<output id="count" for="note">0 / 64</output>
+<input type="text" id="note" role="textbox" aria-label="备注" autocomplete="off" maxlength="64" placeholder="试试「项目 A」"></label>
+</div>
+<aside><span class="arrow" aria-hidden="true">↓</span><span>将<b>预览比例</b>调到 75%，搜索<b>「样例A」</b>，给空白备注填入<b>「项目 A」</b>。所有操作只在本页进行，刷新即可重置。</span></aside>
+<!-- offline-fixture -->
+</article>
+</section>
+<section aria-labelledby="end">
+<article>
+<div class="header"><h2 id="end">已经到达第二页</h2><span class="label">02 / 02</span></div>
+<p>如果你是通过 Codex 翻页的，文档滚动已经生效。可以再让它点击「回到顶部」，看看页面能否回到原位。</p>
+<p>本页只在浏览器里显示示例数据。刷新网页即可重置，关闭页面即可退出。</p>
+<a href="#start" id="back">回到顶部</a>
+</article>
+</section>
+</main>
+<script>
+const bars = document.querySelector('.chart')
+const refresh = document.getElementById('refresh')
+const marks = document.getElementById('marks')
+const original = [40,62,34,22,57,44,83,94,52,40,64,42,21,48,59,82,73,46,55,34,66,86,51,31]
+function paint(values) {
+  bars.replaceChildren(...values.map(n => {
+    const bar = document.createElement('i')
+    bar.style.setProperty('--h', n + '%')
+    return bar
+  }))
+}
+const scale = document.getElementById('scale')
+const find = document.getElementById('find')
+function scalePreview() {
+  document.getElementById('percent').textContent = scale.value + '%'
+  bars.style.transformOrigin = 'bottom'
+  bars.style.transform = 'scaleY(' + (0.45 + 0.0055 * scale.valueAsNumber) + ')'
+}
+function filterExamples() {
+  const query = find.value.trim().toLowerCase()
+  const count = ['样例A','样例B','样例C'].filter(name => name.toLowerCase().includes(query)).length
+  document.getElementById('matches').textContent = (query ? '匹配 ' : '共 ') + count + ' 项'
+}
+const note = document.getElementById('note')
+note.addEventListener('input', () => document.getElementById('count').textContent = note.value.length + ' / 64')
+scale.addEventListener('input', scalePreview)
+scale.addEventListener('change', scalePreview)
+find.addEventListener('input', filterExamples)
+find.addEventListener('change', filterExamples)
+scalePreview()
+paint(original)
+refresh.addEventListener('click', () => {
+  paint([...original].reverse())
+  refresh.textContent = '预览已刷新'
+  document.getElementById('caption').textContent = '示例数据 · 已更新'
+})
+marks.addEventListener('change', () => bars.classList.toggle('marks', marks.checked))
+document.getElementById('back').addEventListener('click', event => {
+  event.preventDefault()
+  document.getElementById('start').scrollIntoView({block: 'start', behavior: 'instant'})
+})
+</script>
+</body>
+</html>
