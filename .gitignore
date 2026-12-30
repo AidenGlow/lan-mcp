@@ -22,6 +22,10 @@
 *.pem
 *.key
 *.pfx
+*.p12
+*.pvk
+*.snk
+*.jks
 *.pyc
 .env
 .env.*

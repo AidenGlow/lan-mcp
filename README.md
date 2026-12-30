@@ -37,7 +37,7 @@
 
 ## 试用与构建
 
-下载 ZIP 并解压，按[试用说明](rust/docs/first-run.txt)在 Chrome 或 Edge 打开包内的 `离线试用页.html`。只共享这个测试窗口即可体验滑块、空白备注和截图。发布文件未签名，可用发布页随附的校验表核对文件。
+下载 ZIP 并解压，按[试用说明](rust/docs/first-run.txt)在 Chrome 或 Edge 打开包内的 `离线试用页.html`。只共享这个测试窗口即可体验滑块、空白备注和截图。当前预发布版尚未签名，可用发布页随附的校验表核对文件。[签名说明](rust/docs/signing.md)介绍如何检查 EXE、预检证书及打包签名版。
 
 从源码构建需要 Windows x64、PowerShell 7、Visual Studio 的 C++ x64 构建工具和 Windows SDK。在仓库根目录运行以下命令。
 

@@ -352,7 +352,8 @@ Set-Location -LiteralPath ".\rust"
 .\tests\portable.ps1
 ```
 
-- `tests/release.ps1` 检查发布文件、文件版本、MCP 工具清单、无效参数拒绝和第三方声明。`bundle.ps1` 生成同版本的试用 ZIP，逐项核对包内 5 个文件。试用程序和网页与项目中的版本一致。
+- `tests/release.ps1` 检查发布文件、文件版本、MCP 工具清单、无效参数拒绝和第三方声明。`bundle.ps1` 新生成的 ZIP 包含项目 `LICENSE.txt`，逐项核对包内 6 个文件。已发布的 alpha.13 原始 ZIP 保留 5 个文件，MIT 许可另附在 Release。若本机保留着该原始 ZIP，重新打包时会生成 `-MIT.zip`，不会覆盖原件。
+- [Windows 数字签名](docs/signing.md)支持用 `./bundle.ps1 -CheckSigning` 预检，指定证书后可对副本签名并验签。运行 `./tests/signing.ps1` 可验证未授权证书的拒绝和失败清理。
 - 首次无本地缓存时去掉 `-Offline`。构建脚本按需调用 `toolchain.ps1`，用固定校验值核对 Rust 官方归档。构建过程不会修改系统 PATH。
 - `-Test` 包含格式、Clippy、单元测试、本机命名管道、回环 TLS、Win32 界面、多窗口协作和 EXE 入口检查。多窗口测试使用两个含同名控件的普通样例，核对另一个窗口未被修改、过期编号失效和单个窗口退出后的行为。双进程用例在两个独立的测试窗口中比对实际配对指纹，通过本机临时端口验证授权、版本、暂停恢复和断开。OpenSSH 向导在内存中模拟每一步授权、拒绝、取消和服务状态，防火墙测试只调用替身函数。界面测试使用模拟值，检查 100% 到 200% 五种缩放、主题对比度、输入保留、倒计时和授权焦点。需要允许当前 Windows 用户打开本机管道和创建测试硬链接。
 - 长连接验收单独运行 `cargo test --locked --bin lan-mcp desktop::tests::window_grant_after_ten_minutes_idle -- --ignored --exact --nocapture`。请沿用构建脚本中的项目工具链、临时目录和编译环境。首次识别后，测试静置 605 秒，再检查旧编号失效、重新识别、操作控件、截图、最小化、未授权拒绝和撤销。测试只操作本机样例窗口。
